@@ -1,0 +1,123 @@
+@page
+@model ApplyModel
+@{
+    ViewData["Title"] = "Apply";
+}
+
+<div class="page-head">
+    <h1>@Model.RequestTitle</h1>
+    <p>Please fill the details carefully. The request will go to admin as Pending.</p>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert error">@Model.ErrorMessage</div>
+}
+
+<form method="post" class="form-card">
+    <input type="hidden" asp-for="Input.RequestType" />
+
+    <div class="grid two">
+        <div class="field">
+            <label asp-for="Input.EmployeeName"></label>
+            <input asp-for="Input.EmployeeName" placeholder="Employee full name" />
+            <span asp-validation-for="Input.EmployeeName"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.EmployeeId"></label>
+            <input asp-for="Input.EmployeeId" placeholder="Example: 13" />
+            <span asp-validation-for="Input.EmployeeId"></span>
+        </div>
+    </div>
+
+    <div class="grid two">
+        <div class="field">
+            <label asp-for="Input.EmployeeMobile"></label>
+            <input asp-for="Input.EmployeeMobile" placeholder="Example: 9876543210" inputmode="tel" />
+            <span asp-validation-for="Input.EmployeeMobile"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.Department"></label>
+            <input asp-for="Input.Department" placeholder="Example: GIS / ADAS / PCI / Admin" />
+            <span asp-validation-for="Input.Department"></span>
+        </div>
+    </div>
+
+    @if (Model.Input.RequestType == "Leave")
+    {
+        <div class="grid two">
+            <div class="field">
+                <label asp-for="Input.LeaveFrom"></label>
+                <input asp-for="Input.LeaveFrom" type="date" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.LeaveTo"></label>
+                <input asp-for="Input.LeaveTo" type="date" />
+            </div>
+        </div>
+    }
+    else if (Model.Input.RequestType == "OT")
+    {
+        <div class="grid three">
+            <div class="field">
+                <label asp-for="Input.OtDate"></label>
+                <input asp-for="Input.OtDate" type="date" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.OtStartTime"></label>
+                <input asp-for="Input.OtStartTime" type="time" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.OtEndTime"></label>
+                <input asp-for="Input.OtEndTime" type="time" />
+            </div>
+        </div>
+    }
+    else if (Model.Input.RequestType == "Meal")
+    {
+        <div class="grid two">
+            <div class="field">
+                <label asp-for="Input.MealDate"></label>
+                <input asp-for="Input.MealDate" type="date" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.MealType"></label>
+                <select asp-for="Input.MealType">
+                    <option value="">Select</option>
+                    <option>Lunch</option>
+                    <option>Dinner</option>
+                </select>
+            </div>
+        </div>
+    }
+    else if (Model.Input.RequestType == "SalarySlip")
+    {
+        <div class="grid two">
+            <div class="field">
+                <label asp-for="Input.SalaryMonth"></label>
+                <select asp-for="Input.SalaryMonth">
+                    <option value="">Select Month</option>
+                    @for (var i = 1; i <= 12; i++)
+                    {
+                        <option value="@i">@(new DateTime(2026, i, 1).ToString("MMMM"))</option>
+                    }
+                </select>
+            </div>
+            <div class="field">
+                <label asp-for="Input.SalaryYear"></label>
+                <input asp-for="Input.SalaryYear" type="number" min="2000" max="2100" placeholder="Example: 2026" />
+            </div>
+        </div>
+        <div class="alert info">
+            This is for employees to request a salary slip from admin. To download an already uploaded salary slip, use the Salary Slip Download page.
+        </div>
+    }
+
+    <div class="field">
+        <label asp-for="Input.Reason"></label>
+        <textarea asp-for="Input.Reason" rows="5" placeholder="Reason / project / approval reference"></textarea>
+        <span asp-validation-for="Input.Reason"></span>
+    </div>
+
+    <button type="submit" class="btn primary">Submit Request</button>
+</form>

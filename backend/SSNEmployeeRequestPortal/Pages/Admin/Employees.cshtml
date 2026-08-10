@@ -1,0 +1,183 @@
+@page
+@model SSNEmployeeRequestPortal.Pages.Admin.EmployeesModel
+@{
+    ViewData["Title"] = "Employee Master";
+}
+
+<div class="page-head row-between">
+    <div>
+        <p class="eyebrow">HR + Payroll</p>
+        <h1>Employee Master & Salary Structure</h1>
+        <p>Maintain employee details, login password, Karnataka salary structure, PT, minimum wage check value, and PF/ESI disabled as requested.</p>
+    </div>
+    <div class="actions">
+        <a class="btn" asp-page="/Admin/Attendance">Attendance</a>
+        <a class="btn" asp-page="/Admin/Payroll">Payroll</a>
+        <a class="btn" asp-page="/Admin/Index">Dashboard</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <div class="alert success-alert">@Model.Message</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert error">@Model.ErrorMessage</div>
+}
+
+<div class="alert info">
+Salary rule: Basic/HRA/Conveyance/Medical/Special is auto-created when Monthly Gross is entered and components are blank. Karnataka PT is enabled by default; PF and ESI are forced to 0 as requested.
+</div>
+
+<form method="post" asp-page-handler="Save" class="form-card">
+    <h2>Add / Update Employee</h2>
+    <div class="grid three">
+        <div class="field">
+            <label asp-for="Input.EmployeeId"></label>
+            <input asp-for="Input.EmployeeId" placeholder="13 / Team Office Code" />
+            <span asp-validation-for="Input.EmployeeId"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.EmployeeName"></label>
+            <input asp-for="Input.EmployeeName" placeholder="Employee full name" />
+            <span asp-validation-for="Input.EmployeeName"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.Department"></label>
+            <input asp-for="Input.Department" placeholder="GIS / ADAS / PCI / Admin" />
+        </div>
+    </div>
+    <div class="grid three">
+        <div class="field">
+            <label asp-for="Input.LoginPassword"></label>
+            <input asp-for="Input.LoginPassword" placeholder="Employee login password" />
+        </div>
+        <div class="field">
+            <label asp-for="Input.Email"></label>
+            <input asp-for="Input.Email" placeholder="employee@ssninfotech.com" />
+        </div>
+        <div class="field">
+            <label asp-for="Input.EmploymentType"></label>
+            <input asp-for="Input.EmploymentType" placeholder="Full Time" />
+        </div>
+    </div>
+    <div class="grid three">
+        <div class="field">
+            <label asp-for="Input.Designation"></label>
+            <input asp-for="Input.Designation" />
+        </div>
+        <div class="field">
+            <label asp-for="Input.Mobile"></label>
+            <input asp-for="Input.Mobile" />
+        </div>
+        <div class="field">
+            <label asp-for="Input.JoinDate"></label>
+            <input asp-for="Input.JoinDate" type="date" />
+        </div>
+    </div>
+
+    <h3>Monthly Salary Components</h3>
+    <div class="grid three">
+        <div class="field"><label asp-for="Input.MonthlyGrossSalary"></label><input asp-for="Input.MonthlyGrossSalary" type="number" step="0.01" /></div>
+        <div class="field"><label asp-for="Input.BasicSalary"></label><input asp-for="Input.BasicSalary" type="number" step="0.01" /></div>
+        <div class="field"><label asp-for="Input.Hra"></label><input asp-for="Input.Hra" type="number" step="0.01" /></div>
+    </div>
+    <div class="grid three">
+        <div class="field"><label asp-for="Input.ConveyanceAllowance"></label><input asp-for="Input.ConveyanceAllowance" type="number" step="0.01" /></div>
+        <div class="field"><label asp-for="Input.MedicalAllowance"></label><input asp-for="Input.MedicalAllowance" type="number" step="0.01" /></div>
+        <div class="field"><label asp-for="Input.SpecialAllowance"></label><input asp-for="Input.SpecialAllowance" type="number" step="0.01" /></div>
+    </div>
+    <div class="grid three">
+        <div class="field"><label asp-for="Input.OtherAllowance"></label><input asp-for="Input.OtherAllowance" type="number" step="0.01" /></div>
+        <div class="field"><label asp-for="Input.MinimumWageMonthly"></label><input asp-for="Input.MinimumWageMonthly" type="number" step="0.01" /></div>
+        <div class="field"><label asp-for="Input.TdsAmount"></label><input asp-for="Input.TdsAmount" type="number" step="0.01" /></div>
+    </div>
+    <div class="grid three">
+        <label class="check-line"><input asp-for="Input.ProfessionalTaxEnabled" type="checkbox" /> Professional Tax enabled</label>
+        <label class="check-line"><input asp-for="Input.PfEnabled" type="checkbox" disabled /> PF disabled</label>
+        <label class="check-line"><input asp-for="Input.EsiEnabled" type="checkbox" disabled /> ESI disabled</label>
+    </div>
+    <div class="grid two">
+        <label class="check-line"><input asp-for="Input.IsActive" type="checkbox" /> Active Employee</label>
+        <div class="field"><label asp-for="Input.OtherDeduction"></label><input asp-for="Input.OtherDeduction" type="number" step="0.01" /></div>
+    </div>
+    <button class="btn primary" type="submit">Save Employee Structure</button>
+</form>
+
+<form method="post" enctype="multipart/form-data" asp-page-handler="Import" class="form-card mt">
+    <h2>Bulk Import Employees / Salary</h2>
+    <div class="actions">
+        <a class="btn small" asp-page-handler="Template">Download CSV Template</a>
+        <a class="btn small" asp-page-handler="SsnSample">Download SSN Sample Salary List</a>
+    </div>
+    <p class="muted-text">CSV accepted headers include EmployeeId/Code, EmployeeName, MonthlyGrossSalary, Basic, HRA, ConveyanceAllowance, MedicalAllowance, SpecialAllowance, and Conv/Special Allowance.</p>
+    <div class="field">
+        <label>Employee CSV</label>
+        <input asp-for="ImportFile" type="file" accept=".csv,text/csv" />
+    </div>
+    <button class="btn" type="submit">Import CSV</button>
+</form>
+
+<form method="post" asp-page-handler="SeedSample" class="form-card mt" onsubmit="return confirm('Load/update the default SSN sample employee salary list? Existing matching employee IDs will be updated.');">
+    <h2>One Click Load Latest SSN Salary List</h2>
+    <p class="muted-text">Loads/updates the employee list and salary components from the attached SSN salary master CSV using Team Office biometric codes. Employee login password defaults to 1234 and can be changed by admin.</p>
+    <button class="btn primary" type="submit">Load / Update Latest Employees</button>
+</form>
+
+<form method="get" class="filters mt">
+    <input name="search" value="@Model.Search" placeholder="Search employee/name/department" />
+    <label class="check-line"><input type="checkbox" name="includeInactive" value="true" checked="@Model.IncludeInactive" /> Include inactive</label>
+    <button class="btn" type="submit">Filter</button>
+</form>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Login Password</th>
+                <th>Gross</th>
+                <th>Basic</th>
+                <th>HRA</th>
+                <th>Conveyance / Medical</th>
+                <th>Special</th>
+                <th>PT/PF/ESI</th>
+                <th>Minimum Wage Check</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var e in Model.Employees)
+        {
+            <tr>
+                <td><strong>@e.EmployeeName</strong><br /><small>@e.EmployeeId · @(e.IsActive ? "Active" : "Inactive")</small></td>
+                <td>@e.Department<br /><small>@e.Designation</small></td>
+                <td><code>@e.LoginPassword</code></td>
+                <td>₹@e.MonthlyGrossSalary.ToString("N2")</td>
+                <td>₹@e.BasicSalary.ToString("N2")</td>
+                <td>₹@e.Hra.ToString("N2")</td>
+                <td>₹@e.ConveyanceAllowance.ToString("N2") / ₹@e.MedicalAllowance.ToString("N2")</td>
+                <td>₹@e.SpecialAllowance.ToString("N2")</td>
+                <td>PT: @(e.ProfessionalTaxEnabled ? "Yes" : "No")<br /><small>PF: No · ESI: No</small></td>
+                <td>@(e.MinimumWageMonthly > 0 ? "₹" + e.MinimumWageMonthly.ToString("N2") : "Not set")</td>
+                <td>
+                    <div class="action-buttons">
+                        <a class="btn small primary" asp-page="/Admin/Employees" asp-route-editEmployeeId="@e.EmployeeId">Edit</a>
+                        <form method="post" asp-page-handler="ToggleActive">
+                            <input type="hidden" name="employeeId" value="@e.EmployeeId" />
+                            <input type="hidden" name="active" value="@(!e.IsActive)" />
+                            <button class="btn small @(e.IsActive ? "danger" : "success")" type="submit">@(e.IsActive ? "Deactivate" : "Activate")</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        @if (Model.Employees.Count == 0)
+        {
+            <tr><td colspan="11" class="empty">No employees found.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,140 @@
+{
+  "adminUsers": [
+    {
+      "adminUserId": "admin",
+      "fullName": "Admin / HR",
+      "email": "admin@ssninfotech.com",
+      "mobile": "919888888888",
+      "passwordHash": "admin123",
+      "role": "Admin",
+      "isActive": true,
+      "createdAt": "2026-07-29T06:45:55.155Z"
+    },
+    {
+      "adminUserId": "admin_sampath",
+      "fullName": "Sampath HR",
+      "email": "sampath@ssninfotech.com",
+      "mobile": "919876543210",
+      "passwordHash": "admin_password123",
+      "role": "Admin",
+      "isActive": true,
+      "updatedAt": "2026-07-29T06:51:17.029Z",
+      "createdAt": "2026-07-29T06:51:17.029Z"
+    }
+  ],
+  "otpTokens": {},
+  "requests": [],
+  "settings": {
+    "AdminUserId": "admin_sampath",
+    "AdminPassword": "admin_password123",
+    "AdminEmail": "sampath@ssninfotech.com",
+    "AdminMobile": "919876543210",
+    "EmployeeDefaultPassword": "1234"
+  },
+  "holidays": [
+    {
+      "id": 1,
+      "title": "New Year's Day",
+      "holidayDate": "2026-01-01",
+      "dayOfWeek": "Thursday",
+      "type": "Public",
+      "description": "General Public Holiday",
+      "isOptional": false,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Republic Day",
+      "holidayDate": "2026-01-26",
+      "dayOfWeek": "Monday",
+      "type": "Public",
+      "description": "National Holiday",
+      "isOptional": false,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "May Day / Labor Day",
+      "holidayDate": "2026-05-01",
+      "dayOfWeek": "Friday",
+      "type": "Public",
+      "description": "International Workers' Day",
+      "isOptional": false,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "title": "Independence Day",
+      "holidayDate": "2026-08-15",
+      "dayOfWeek": "Saturday",
+      "type": "Public",
+      "description": "National Holiday",
+      "isOptional": false,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "title": "Gandhi Jayanti",
+      "holidayDate": "2026-10-02",
+      "dayOfWeek": "Friday",
+      "type": "Public",
+      "description": "National Holiday",
+      "isOptional": false,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "title": "Kannada Rajyotsava",
+      "holidayDate": "2026-11-01",
+      "dayOfWeek": "Sunday",
+      "type": "State",
+      "description": "Karnataka State Day",
+      "isOptional": false,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "title": "Deepavali / Diwali",
+      "holidayDate": "2026-11-08",
+      "dayOfWeek": "Sunday",
+      "type": "Public",
+      "description": "Festival of Lights",
+      "isOptional": false,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "title": "Christmas Day",
+      "holidayDate": "2026-12-25",
+      "dayOfWeek": "Friday",
+      "type": "Public",
+      "description": "Christmas Celebration",
+      "isOptional": false,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": 101,
+      "employeeId": "13",
+      "employeeName": "Rajesh Kumar",
+      "activityDate": "2026-08-07",
+      "category": "Project Work",
+      "description": "Completed Salary Master Module Integration & API testing",
+      "hoursSpent": 8.0,
+      "status": "Completed",
+      "createdAt": "2026-08-07T17:30:00.000Z"
+    },
+    {
+      "id": 102,
+      "employeeId": "13",
+      "employeeName": "Rajesh Kumar",
+      "activityDate": "2026-08-08",
+      "category": "Client Support",
+      "description": "Configured Google Sheets & Excel Power Query live link data export",
+      "hoursSpent": 7.5,
+      "status": "Completed",
+      "createdAt": "2026-08-08T14:00:00.000Z"
+    }
+  ]
+}

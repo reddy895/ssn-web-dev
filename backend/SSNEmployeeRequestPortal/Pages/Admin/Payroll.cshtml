@@ -1,0 +1,105 @@
+@page
+@model SSNEmployeeRequestPortal.Pages.Admin.PayrollModel
+@{
+    ViewData["Title"] = "Payroll";
+    var totalNet = Model.Records.Sum(x => x.NetPay);
+    var totalGross = Model.Records.Sum(x => x.GrossPay);
+    var issueCount = Model.Records.Count(x => x.ComplianceStatus != "OK");
+}
+
+<div class="page-head row-between">
+    <div>
+        <p class="eyebrow">Salary Processing</p>
+        <h1>Attendance Linked Payroll</h1>
+        <p>Generate salary from employee salary structure and Team Office attendance. PF/ESI are zero as configured; PT is calculated for Karnataka.</p>
+    </div>
+    <div class="actions">
+        <a class="btn" asp-page="/Admin/Employees">Employees</a>
+        <a class="btn" asp-page="/Admin/Attendance">Attendance</a>
+        <a class="btn" asp-page="/Admin/Index">Dashboard</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <div class="alert success-alert">@Model.Message</div>
+}
+
+<section class="metrics">
+    <div class="metric-card"><span>Employees</span><strong>@Model.Records.Count</strong><small>Generated records</small></div>
+    <div class="metric-card approved"><span>Gross Pay</span><strong>₹@totalGross.ToString("N0")</strong><small>Total monthly gross payable</small></div>
+    <div class="metric-card pending"><span>Net Pay</span><strong>₹@totalNet.ToString("N0")</strong><small>Total payable after deductions</small></div>
+    <div class="metric-card rejected"><span>Compliance Alerts</span><strong>@issueCount</strong><small>Review before final payout</small></div>
+</section>
+
+<form method="post" asp-page-handler="Generate" class="form-card">
+    <h2>Generate Payroll</h2>
+    <div class="grid three">
+        <div class="field">
+            <label asp-for="Input.Month"></label>
+            <select asp-for="Input.Month">
+                @for (var i = 1; i <= 12; i++)
+                {
+                    <option value="@i">@(new DateTime(2026, i, 1).ToString("MMMM"))</option>
+                }
+            </select>
+        </div>
+        <div class="field">
+            <label asp-for="Input.Year"></label>
+            <input asp-for="Input.Year" type="number" min="2000" max="2100" />
+        </div>
+        <label class="check-line payroll-check"><input asp-for="Input.AutoPaySundays" type="checkbox" /> Auto-pay Sundays as weekly off</label>
+    </div>
+    <div class="actions">
+        <button class="btn primary" type="submit">Generate / Recalculate Payroll</button>
+        <a class="btn" asp-page="/Admin/Payroll" asp-page-handler="Export" asp-route-month="@Model.Input.Month" asp-route-year="@Model.Input.Year">Export Payroll CSV</a>
+    </div>
+</form>
+
+<form method="get" class="filters mt">
+    <select name="month">
+        @for (var i = 1; i <= 12; i++)
+        {
+            <option value="@i" selected="@(Model.Input.Month == i)">@(new DateTime(2026, i, 1).ToString("MMMM"))</option>
+        }
+    </select>
+    <input name="year" value="@Model.Input.Year" type="number" min="2000" max="2100" />
+    <input name="employeeId" value="@Model.EmployeeId" placeholder="Employee ID" />
+    <button class="btn" type="submit">Filter</button>
+</form>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Attendance</th>
+                <th>Earnings</th>
+                <th>OT</th>
+                <th>Deductions</th>
+                <th>Net Pay</th>
+                <th>Compliance</th>
+                <th>Slip</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var r in Model.Records)
+        {
+            <tr>
+                <td><strong>@r.EmployeeName</strong><br /><small>@r.EmployeeId · @r.Department</small></td>
+                <td>Payable: <strong>@r.PayableDays.ToString("0.##")</strong> / @r.CalendarDays<br /><small>P:@r.PresentDays, L:@r.PaidLeaveDays, WO:@r.WeekOffDays, H:@r.HolidayDays, A:@r.AbsentDays</small></td>
+                <td>Gross: ₹@r.GrossPay.ToString("N2")<br /><small>Basic ₹@r.EarnedBasic.ToString("N2") · HRA ₹@r.EarnedHra.ToString("N2")</small></td>
+                <td>@r.OtHours.ToString("0.##") hrs<br /><small>₹@r.OtAmount.ToString("N2")</small></td>
+                <td>PT ₹@r.ProfessionalTax.ToString("N2")<br /><small>PF ₹0 · ESI ₹0 · TDS ₹@r.TdsAmount.ToString("N2")</small></td>
+                <td><strong>₹@r.NetPay.ToString("N2")</strong></td>
+                <td><span class="badge @(r.ComplianceStatus == "OK" ? "approved" : "rejected")">@r.ComplianceStatus</span><br /><small>@r.Remarks</small></td>
+                <td><a class="btn small primary" asp-page="/PayrollSlip" asp-route-employeeId="@r.EmployeeId" asp-route-month="@r.Month" asp-route-year="@r.Year">View Slip</a></td>
+            </tr>
+        }
+        @if (Model.Records.Count == 0)
+        {
+            <tr><td colspan="8" class="empty">No payroll generated for selected month. Import attendance and click Generate Payroll.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>

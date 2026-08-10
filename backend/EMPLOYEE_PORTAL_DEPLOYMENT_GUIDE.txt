@@ -1,0 +1,71 @@
+EMPLOYEE PORTAL DEPLOYMENT GUIDE - V7
+=====================================
+
+Browser Demo
+------------
+Open employee-portal.html in Chrome.
+
+Default login:
+Employee: 13 / 1234
+Admin: admin / admin123
+
+Browser demo password features:
+1. Admin login -> Admin Password Settings
+   - Change Admin Login ID
+   - Change Admin Password
+   - Change Default Employee Password
+2. Admin login -> Employee Master
+   - Add employee
+   - Set employee login password
+   - Change employee password
+   - Activate/deactivate employee
+3. Employee login -> Change My Password
+   - Employee can update own password
+
+ASP.NET Core Source Project
+---------------------------
+Path:
+employee-portal-source/SSNEmployeeRequestPortal/SSNEmployeeRequestPortal.sln
+
+Run locally:
+1. Install .NET SDK.
+2. Open the .sln file in Visual Studio.
+3. Build and run.
+4. Login using admin / admin123.
+5. Go to Admin -> Password Settings.
+6. Change admin user/password immediately.
+7. Go to Admin -> Employee Master.
+8. Update employee Login Password field.
+
+Source code changes included:
+- Models/EmployeeProfile.cs: LoginPassword field added.
+- Data/AppDb.cs: Employees.LoginPassword column migration added.
+- Data/AppDb.cs: PortalSettings table added.
+- Pages/Login.cshtml.cs: login checks database-stored admin and employee passwords.
+- Pages/Admin/Settings.cshtml: admin password settings page added.
+- Pages/Admin/Employees.cshtml: employee login password field added.
+
+Security recommendation:
+For live production, use HTTPS, strong passwords, regular backups, and do not share admin login details.
+
+V8 EMPLOYEE SALARY MASTER UPDATE
+--------------------------------
+The included ASP.NET Core source project now contains the latest attached SSN salary CSV files in SampleFiles.
+The included Data/employee_requests.db has also been preloaded with 31 employee records.
+
+Default logins after this update:
+Admin: admin / admin123
+Employee example: 13 / 1234
+All imported employees use password 1234 by default unless admin changes it.
+
+To reload the master list inside the live portal:
+1. Login as Admin.
+2. Open Employee Master.
+3. Click Load / Update Latest Employees.
+4. Review salary columns and passwords.
+
+To import a newer CSV:
+1. Admin -> Employee Master.
+2. Use CSV import with columns:
+   EmployeeId, EmployeeName, Department, Designation, MonthlyGrossSalary, BasicSalary, Hra, ConveyanceAllowance, MedicalAllowance, SpecialAllowance, OtherAllowance, ProfessionalTaxEnabled, PFEnabled, ESIEnabled
+3. After import, verify payroll calculation screen.

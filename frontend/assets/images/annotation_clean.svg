@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="AI annotation and autonomous driving annotation illustration">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0d2a4a"/><stop offset="1" stop-color="#13223b"/></linearGradient></defs>
+  <rect width="1200" height="720" rx="44" fill="url(#bg)"/>
+  <text x="70" y="72" font-family="Segoe UI, Arial" font-size="34" font-weight="800" fill="#fff">AI Annotation &amp; Autonomous Driving Data</text>
+  <text x="70" y="115" font-family="Segoe UI, Arial" font-size="22" fill="#cfe3f4">Bounding boxes • segmentation • polygons • lanes • traffic objects • QC reports</text>
+  <path d="M0 720 L380 395 C500 315 700 315 820 395 L1200 720Z" fill="#263241"/>
+  <path d="M545 720 L600 390 L655 720Z" fill="#3b4653"/>
+  <path d="M600 405V708" stroke="#fff7a4" stroke-width="6" stroke-dasharray="38 34"/>
+  <g fill="#17395c" stroke="#69b9ff" stroke-width="3">
+    <rect x="80" y="205" width="90" height="230"/><rect x="220" y="270" width="130" height="165"/><rect x="410" y="210" width="100" height="225"/><rect x="720" y="220" width="140" height="215"/><rect x="925" y="250" width="95" height="185"/>
+  </g>
+  <g fill="#69b9ff">
+    <rect x="105" y="230" width="14" height="14"/><rect x="140" y="230" width="14" height="14"/><rect x="245" y="295" width="14" height="14"/><rect x="285" y="295" width="14" height="14"/><rect x="435" y="240" width="14" height="14"/><rect x="760" y="250" width="14" height="14"/><rect x="800" y="250" width="14" height="14"/><rect x="955" y="275" width="14" height="14"/>
+  </g>
+  <g fill="none" stroke="#18d8ff" stroke-width="4" font-family="Segoe UI, Arial" font-size="16">
+    <rect x="120" y="465" width="140" height="70"/><text x="145" y="457" fill="#04111d" stroke="none">Car</text><rect x="126" y="438" width="70" height="24" rx="8" fill="#18d8ff" stroke="none"/>
+    <rect x="380" y="450" width="160" height="88"/><rect x="392" y="423" width="80" height="24" rx="8" fill="#18d8ff" stroke="none"/><text x="408" y="441" fill="#04111d" stroke="none">Truck</text>
+    <rect x="720" y="420" width="135" height="85"/><rect x="730" y="393" width="72" height="24" rx="8" fill="#18d8ff" stroke="none"/><text x="744" y="411" fill="#04111d" stroke="none">Sign</text>
+    <rect x="930" y="360" width="70" height="140"/><rect x="930" y="330" width="110" height="24" rx="8" fill="#ffd24a" stroke="none"/><text x="940" y="348" fill="#04111d" stroke="none">Traffic light</text>
+  </g>
+  <rect x="70" y="520" width="255" height="100" rx="20" fill="#fff" opacity=".97"/><text x="95" y="558" font-family="Segoe UI, Arial" font-weight="800" font-size="20" fill="#0d2a4a">Output Formats</text><text x="95" y="586" font-family="Segoe UI, Arial" font-size="16" fill="#47708a">COCO • JSON • XML</text><text x="95" y="612" font-family="Segoe UI, Arial" font-size="16" fill="#47708a">Masks • PNG • CSV</text>
+</svg>

@@ -1,0 +1,32 @@
+EmployeeId,EmployeeName,Department,Designation,MonthlyGrossSalary,ProfessionalTaxEnabled,PFEnabled,ESIEnabled
+13,Ambarish,Operations,Team Member,22000,true,false,false
+31,Amit,Operations,Team Member,15000,true,false,false
+9,Anusya,Operations,Team Member,26040,true,false,false
+37,Ashwin D,Operations,Team Member,15000,true,false,false
+35,Ashwini,Operations,Team Member,20000,true,false,false
+12,Bhabhni,Operations,Team Member,18000,true,false,false
+28,Gopika,Operations,Team Member,18000,true,false,false
+14,Harish,Operations,Team Member,23000,true,false,false
+33,Himanshu,Operations,Team Member,15000,true,false,false
+15,Jeevithan,Operations,Team Member,23000,true,false,false
+2,KANMANI,Operations,Team Member,2128.3,true,false,false
+3,KANNA,Operations,Team Member,27221.7,true,false,false
+34,Kashi,Operations,Team Member,15000,true,false,false
+4,Yashas,Operations,Team Member,15000,true,false,false
+5,MANI,Operations,Team Member,19758.75,true,false,false
+6,MANJUNATH M,Operations,Team Member,22305,true,false,false
+7,NAGAMANI BK,Operations,Team Member,0,false,false,false
+8,NARAYAN,Operations,Team Member,20592,true,false,false
+32,Peter,Operations,Team Member,15000,true,false,false
+20,Poorni,Operations,Team Member,21000,true,false,false
+1,Sampath,Management,Owner,0,false,false,false
+19,Sandeep,Operations,Team Member,20000,true,false,false
+30,Sebeshwar,Operations,Team Member,15000,true,false,false
+40,Shagup,Operations,Team Member,26000,true,false,false
+41,Shushanth,Operations,Team Member,15000,true,false,false
+11,SRIKANTH,Operations,Team Member,26208,true,false,false
+17,Sudhakar,Operations,Team Member,16000,true,false,false
+22,Sushma,Operations,Team Member,15000,true,false,false
+16,Aarthi,Operations,Team Member,15000,true,false,false
+21,Ashmi,Operations,Team Member,15000,true,false,false
+23,Sushil,Operations,Team Member,15000,true,false,false

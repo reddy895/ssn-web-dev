@@ -1,0 +1,167 @@
+@page
+@model SSNEmployeeRequestPortal.Pages.Admin.RegisterModel
+@{
+    ViewData["Title"] = "Admin Registration & WhatsApp OTP";
+}
+
+<div class="row justify-content-center mt-3">
+    <div class="col-lg-7 col-md-9">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-dark text-white p-4 text-center position-relative">
+                <span class="badge bg-success position-absolute top-0 end-0 m-3 px-3 py-2 fs-6">
+                    <i class="bi bi-whatsapp me-1"></i> WhatsApp OTP Enabled
+                </span>
+                <h3 class="fw-bold mb-1"><i class="bi bi-shield-lock-fill text-warning me-2"></i>Admin Registration</h3>
+                <p class="text-light-50 mb-0">SSN Enterprise Security & JWT Authentication Setup</p>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.InfoMessage) && string.IsNullOrEmpty(Model.SuccessToken))
+                {
+                    <div class="alert alert-info rounded-3 shadow-sm" role="alert">
+                        <i class="bi bi-info-circle-fill me-2"></i> @Model.InfoMessage
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.SuccessToken))
+                {
+                    <div class="alert alert-success rounded-3 p-4 shadow-sm">
+                        <h4 class="alert-heading fw-bold text-success mb-2">
+                            <i class="bi bi-check-circle-fill me-2"></i> Admin Account Registered Successfully!
+                        </h4>
+                        <p class="mb-3">WhatsApp OTP verified. A valid JWT Bearer Authentication Token has been issued for your admin session.</p>
+                        
+                        <div class="bg-dark text-warning p-3 rounded-3 mb-3">
+                            <small class="d-block text-muted mb-1 text-uppercase fw-semibold">Issued JWT Authentication Token:</small>
+                            <code class="text-break user-select-all" id="jwtTokenCode">@Model.SuccessToken</code>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-dark btn-sm" onclick="navigator.clipboard.writeText('@Model.SuccessToken'); alert('JWT Token copied to clipboard!');">
+                                <i class="bi bi-clipboard me-1"></i> Copy JWT Token
+                            </button>
+                            <a href="/Admin/Index" class="btn btn-success btn-sm px-4 fw-semibold ms-auto">
+                                Go to Admin Portal <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+                else if (Model.IsOtpStep)
+                {
+                    <!-- STEP 2: WhatsApp OTP Verification Form -->
+                    <form method="post">
+                        <input type="hidden" asp-for="Input.IsOtpStep" />
+                        <input type="hidden" asp-for="Input.PendingAdminUserId" />
+                        <input type="hidden" asp-for="Input.PendingFullName" />
+                        <input type="hidden" asp-for="Input.PendingEmail" />
+                        <input type="hidden" asp-for="Input.PendingMobile" />
+                        <input type="hidden" asp-for="Input.PendingPassword" />
+
+                        <div class="text-center mb-4">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle mb-3" style="width: 70px; height: 70px; font-size: 2rem;">
+                                <i class="bi bi-whatsapp"></i>
+                            </div>
+                            <h4 class="fw-bold text-dark mb-1">Enter WhatsApp 6-Digit OTP</h4>
+                            <p class="text-muted">Verification OTP sent automatically to your WhatsApp number (<strong class="text-dark">@Model.Input.TargetWhatsAppMobile</strong>). Please enter the 6-digit code received on your phone.</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Input.OtpCode" class="form-label fw-semibold">Enter 6-Digit WhatsApp OTP Code</label>
+                            <input asp-for="Input.OtpCode" class="form-control form-control-lg text-center fw-bold fs-3 tracking-wider rounded-3" placeholder="0 0 0 0 0 0" maxlength="6" autofocus />
+                            <span asp-validation-for="Input.OtpCode" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3 fw-bold">
+                                <i class="bi bi-shield-check me-2"></i> Verify OTP & Complete Registration
+                            </button>
+                            <a href="/Admin/Register" class="btn btn-link text-decoration-none text-muted text-center mt-2">
+                                <i class="bi bi-arrow-left me-1"></i> Back to Registration Form
+                            </a>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <!-- STEP 1: Admin Registration Form -->
+                    <form method="post">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Input.AdminUserId" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-person-badge"></i></span>
+                                    <input asp-for="Input.AdminUserId" class="form-control" placeholder="e.g. admin_sampath" />
+                                </div>
+                                <span asp-validation-for="Input.AdminUserId" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.FullName" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-person-lines-fill"></i></span>
+                                    <input asp-for="Input.FullName" class="form-control" placeholder="e.g. Sampath HR" />
+                                </div>
+                                <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.Mobile" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white"><i class="bi bi-whatsapp"></i></span>
+                                    <input asp-for="Input.Mobile" class="form-control border-success" placeholder="e.g. 919876543210" />
+                                </div>
+                                <div class="form-text text-success fw-semibold"><i class="bi bi-check-circle me-1"></i> OTP arrives on this WhatsApp number</div>
+                                <span asp-validation-for="Input.Mobile" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.Email" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                    <input asp-for="Input.Email" class="form-control" placeholder="admin@ssninfotech.com" />
+                                </div>
+                                <span asp-validation-for="Input.Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.Password" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-key-fill"></i></span>
+                                    <input asp-for="Input.Password" type="password" class="form-control" placeholder="••••••••" />
+                                </div>
+                                <span asp-validation-for="Input.Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Input.ConfirmPassword" class="form-label fw-semibold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-key"></i></span>
+                                    <input asp-for="Input.ConfirmPassword" type="password" class="form-control" placeholder="••••••••" />
+                                </div>
+                                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-2 d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg rounded-3 fw-bold py-3">
+                                <i class="bi bi-whatsapp me-2"></i> Register Admin & Send WhatsApp OTP
+                            </button>
+                        </div>
+                    </form>
+                }
+            </div>
+
+            <div class="card-footer bg-light p-3 text-center">
+                <small class="text-muted">Already registered as Admin? <a href="/Login?mode=Admin" class="fw-semibold text-primary">Login Here</a></small>
+            </div>
+        </div>
+    </div>
+</div>

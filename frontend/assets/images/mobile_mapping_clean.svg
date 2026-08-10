@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Mobile mapping and road asset extraction illustration">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0d2a4a"/><stop offset="1" stop-color="#063b36"/></linearGradient></defs>
+  <rect width="1200" height="720" rx="44" fill="url(#bg)"/>
+  <text x="70" y="72" font-family="Segoe UI, Arial" font-weight="800" font-size="34" fill="#fff">Mobile Mapping &amp; Road Asset Extraction</text>
+  <text x="70" y="115" font-family="Segoe UI, Arial" font-size="22" fill="#cfe3f4">360° imagery • GPS tracks • signs • signals • poles • guardrails • GIS packages</text>
+  <path d="M0 720 L390 420 C500 360 700 360 810 420 L1200 720Z" fill="#263241"/>
+  <path d="M520 720 L600 420 L680 720Z" fill="#3b4653"/>
+  <path d="M600 450V710" stroke="#fff7a4" stroke-width="8" stroke-dasharray="42 42"/>
+  <g stroke="#18d8ff" stroke-width="3" fill="none" opacity=".9">
+    <path d="M350 330 C460 210 740 210 850 330"/>
+    <path d="M410 335 C500 260 700 260 790 335"/>
+    <path d="M470 342 C540 305 660 305 730 342"/>
+  </g>
+  <g transform="translate(548 430)">
+    <rect x="0" y="50" width="125" height="72" rx="18" fill="#126ee8"/>
+    <rect x="25" y="20" width="75" height="48" rx="15" fill="#1b80ff"/>
+    <circle cx="25" cy="130" r="18" fill="#02070d"/><circle cx="100" cy="130" r="18" fill="#02070d"/>
+    <circle cx="62" cy="0" r="16" fill="#8cff4a"/>
+  </g>
+  <g font-family="Segoe UI, Arial" font-weight="700" font-size="16" fill="#0d2034">
+    <g><circle cx="210" cy="428" r="10" fill="#8cff4a"/><line x1="210" y1="428" x2="310" y2="410" stroke="#18d8ff"/><rect x="70" y="390" width="130" height="38" rx="10" fill="#fff"/><text x="98" y="415">Sign</text></g>
+    <g><circle cx="360" cy="480" r="10" fill="#8cff4a"/><line x1="360" y1="480" x2="470" y2="450" stroke="#18d8ff"/><rect x="250" y="458" width="115" height="36" rx="10" fill="#fff"/><text x="270" y="482">Signal</text></g>
+    <g><circle cx="500" cy="340" r="10" fill="#8cff4a"/><line x1="500" y1="340" x2="570" y2="390" stroke="#18d8ff"/><rect x="470" y="305" width="145" height="36" rx="10" fill="#fff"/><text x="490" y="329">Guardrail</text></g>
+    <g><circle cx="770" cy="320" r="10" fill="#8cff4a"/><line x1="770" y1="320" x2="670" y2="390" stroke="#18d8ff"/><rect x="785" y="292" width="130" height="36" rx="10" fill="#fff"/><text x="805" y="316">Lane Mark</text></g>
+    <g><circle cx="930" cy="420" r="10" fill="#8cff4a"/><line x1="930" y1="420" x2="710" y2="450" stroke="#18d8ff"/><rect x="955" y="400" width="110" height="36" rx="10" fill="#fff"/><text x="985" y="424">Pole</text></g>
+    <g><circle cx="1070" cy="500" r="10" fill="#8cff4a"/><line x1="1070" y1="500" x2="725" y2="475" stroke="#18d8ff"/><rect x="1090" y="480" width="110" height="36" rx="10" fill="#fff"/><text x="1107" y="504">Guardrail</text></g>
+  </g>
+</svg>

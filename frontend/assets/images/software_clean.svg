@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Software development and tool customization illustration">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#091827"/><stop offset="1" stop-color="#071d32"/></linearGradient></defs>
+  <rect width="1200" height="720" rx="44" fill="url(#bg)"/>
+  <circle cx="1070" cy="-20" r="260" fill="#19d493" opacity=".10"/>
+  <text x="70" y="78" font-family="Segoe UI, Arial" font-weight="800" font-size="34" fill="#fff">Software Development &amp; Tool Customization</text>
+  <text x="70" y="122" font-family="Segoe UI, Arial" font-size="22" fill="#cfe3f4">C# • ASP.NET • Python • QGIS • AutoCAD • MicroStation • Excel • XML • CAD/GIS automation</text>
+  <g transform="translate(70 220)">
+    <rect x="0" y="0" width="520" height="310" rx="22" fill="#061625" stroke="#e5f2ff" stroke-width="2"/>
+    <rect x="0" y="0" width="520" height="56" rx="22" fill="#123353"/>
+    <circle cx="32" cy="28" r="9" fill="#ff5c5c"/><circle cx="62" cy="28" r="9" fill="#ffd24a"/><circle cx="92" cy="28" r="9" fill="#34d66a"/>
+    <text x="28" y="108" font-family="Consolas, monospace" font-size="24" fill="#9cff42">public void ValidateLayer() {</text>
+    <text x="48" y="162" font-family="Consolas, monospace" font-size="22" fill="#d7e8f7">Read QGIS / XML / Excel inputs;</text>
+    <text x="48" y="214" font-family="Consolas, monospace" font-size="22" fill="#d7e8f7">Check CAD blocks and attributes;</text>
+    <text x="48" y="266" font-family="Consolas, monospace" font-size="22" fill="#d7e8f7">Export clean client report;</text>
+    <text x="28" y="318" font-family="Consolas, monospace" font-size="24" fill="#9cff42">}</text>
+  </g>
+  <g transform="translate(670 235)" font-family="Segoe UI, Arial" font-weight="800" font-size="20" fill="#0b2034" text-anchor="middle">
+    <line x1="-80" y1="55" x2="15" y2="55" stroke="#15d8ff" stroke-width="3"/><rect x="20" y="25" width="210" height="60" rx="16" fill="#fff" stroke="#36d66a" stroke-width="3"/><text x="125" y="63">QGIS Plugins</text>
+    <line x1="-80" y1="165" x2="15" y2="165" stroke="#15d8ff" stroke-width="3"/><rect x="20" y="135" width="210" height="60" rx="16" fill="#fff" stroke="#ffb000" stroke-width="3"/><text x="125" y="173">AutoCAD Tools</text>
+    <line x1="-80" y1="275" x2="15" y2="275" stroke="#15d8ff" stroke-width="3"/><rect x="20" y="245" width="210" height="60" rx="16" fill="#fff" stroke="#9b4cff" stroke-width="3"/><text x="125" y="283">XML Validators</text>
+    <rect x="270" y="25" width="210" height="60" rx="16" fill="#fff" stroke="#15d8ff" stroke-width="3"/><text x="375" y="63">Excel Reports</text>
+    <rect x="270" y="135" width="210" height="60" rx="16" fill="#fff" stroke="#36d66a" stroke-width="3"/><text x="375" y="173">MicroStation</text>
+    <rect x="270" y="245" width="210" height="60" rx="16" fill="#fff" stroke="#ff5c5c" stroke-width="3"/><text x="375" y="283">C# Apps</text>
+  </g>
+</svg>

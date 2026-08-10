@@ -1,0 +1,82 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <div>
+        <p class="hero-kicker">SSN Infotech Solutions</p>
+        <h1>Employee Self-Service Portal</h1>
+        <p>Apply for leave, overtime, lunch/dinner, salary slip requests, check status, download slips, and view attendance-linked payroll from one clean portal.</p>
+        <div class="hero-actions">
+            <a class="btn hero-btn" asp-page="/Apply" asp-route-type="Leave">Apply Leave</a>
+            <a class="btn hero-btn secondary" asp-page="/Status">Check Status</a>
+        </div>
+    </div>
+    <div class="hero-panel branded-panel">
+        <img src="~/img/ssn-logo.jpg" alt="SSN Infotech Solutions" />
+        <span>Fast Approval</span>
+        <span>Mobile Friendly</span>
+        <span>Salary Slip Secure</span>
+        <span>Attendance Payroll</span>
+    </div>
+</section>
+
+<div class="cards feature-cards">
+    <a class="card" asp-page="/Apply" asp-route-type="Leave">
+        <div class="card-icon">🌴</div>
+        <h2>Leave Apply</h2>
+        <p>Submit casual leave, sick leave, permission, or other leave requests.</p>
+    </a>
+    <a class="card" asp-page="/Apply" asp-route-type="OT">
+        <div class="card-icon">⏱</div>
+        <h2>OT Apply</h2>
+        <p>Submit overtime date, start time, end time, and work reason.</p>
+    </a>
+    <a class="card" asp-page="/Apply" asp-route-type="Meal">
+        <div class="card-icon">🍽</div>
+        <h2>Lunch / Dinner Apply</h2>
+        <p>Request lunch or dinner support for approved extended work.</p>
+    </a>
+    <a class="card" asp-page="/Apply" asp-route-type="SalarySlip">
+        <div class="card-icon">📄</div>
+        <h2>Salary Slip Apply</h2>
+        <p>Request a salary slip for a selected salary month and year.</p>
+    </a>
+    <a class="card highlight" asp-page="/Status">
+        <div class="card-icon">🔎</div>
+        <h2>Check Request Status</h2>
+        <p>Employees can check Pending, Approved, or Rejected status using Employee ID.</p>
+    </a>
+    <a class="card" asp-page="/SalarySlip">
+        <div class="card-icon">⬇</div>
+        <h2>Salary Slip Download</h2>
+        <p>Search by Employee ID, month, and year, then download uploaded PDF.</p>
+    </a>
+    <a class="card" asp-page="/PayrollSlip">
+        <div class="card-icon">💳</div>
+        <h2>Generated Salary Slip</h2>
+        <p>View salary generated from attendance and payroll processing.</p>
+    </a>
+    <a class="card admin-card" asp-page="/Admin/Employees">
+        <div class="card-icon">👥</div>
+        <h2>Employee Master</h2>
+        <p>Add employees, salary structure, PT setting, minimum wage check, and PF/ESI disabled.</p>
+    </a>
+    <a class="card admin-card" asp-page="/Admin/Attendance">
+        <div class="card-icon">🕘</div>
+        <h2>Attendance</h2>
+        <p>Import Team Office/eTimeOffice CSV, add manual attendance, OT hours, leave, week off, and holiday.</p>
+    </a>
+    <a class="card admin-card" asp-page="/Admin/Payroll">
+        <div class="card-icon">₹</div>
+        <h2>Payroll</h2>
+        <p>Generate attendance-linked salary, export payroll CSV, and print generated salary slips.</p>
+    </a>
+    <a class="card admin-card" asp-page="/Admin/Index">
+        <div class="card-icon">🛡</div>
+        <h2>Admin Panel</h2>
+        <p>Approve/reject requests, employee master, attendance, payroll, and salary slips.</p>
+    </a>
+</div>

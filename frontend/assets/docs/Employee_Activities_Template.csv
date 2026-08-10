@@ -1,0 +1,4 @@
+EmployeeID,EmployeeName,ActivityDate,Category,Description,HoursSpent,Status
+13,Rajesh Kumar,2026-08-07,Project Work,Completed Salary Master Module Integration & API testing,8.0,Completed
+13,Rajesh Kumar,2026-08-08,Client Support,Configured Google Sheets & Excel Power Query live link data export,7.5,Completed
+14,Anita Sharma,2026-08-08,Training,Attended Enterprise Cloud Security and Compliance Seminar,4.0,Completed

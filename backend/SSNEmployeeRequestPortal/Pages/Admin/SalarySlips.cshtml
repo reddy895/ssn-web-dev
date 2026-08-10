@@ -1,0 +1,128 @@
+@page
+@model SSNEmployeeRequestPortal.Pages.Admin.SalarySlipsModel
+@{
+    ViewData["Title"] = "Salary Slips";
+}
+
+<div class="page-head row-between">
+    <div>
+        <h1>Salary Slips</h1>
+        <p>Upload salary slip PDFs so employees can download them from the portal.</p>
+    </div>
+    <div class="actions">
+        <a class="btn" asp-page="/Admin/Index">Back to Dashboard</a>
+        <a class="btn" asp-page="/Admin/Logout">Logout</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <div class="alert info">@Model.Message</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert error">@Model.ErrorMessage</div>
+}
+
+<form method="post" enctype="multipart/form-data" asp-page-handler="Upload" class="form-card">
+    <h2>Upload Salary Slip PDF</h2>
+    <div class="grid two">
+        <div class="field">
+            <label asp-for="Input.EmployeeName"></label>
+            <input asp-for="Input.EmployeeName" placeholder="Employee full name" />
+            <span asp-validation-for="Input.EmployeeName"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.EmployeeId"></label>
+            <input asp-for="Input.EmployeeId" placeholder="Example: 13" />
+            <span asp-validation-for="Input.EmployeeId"></span>
+        </div>
+    </div>
+    <div class="grid three">
+        <div class="field">
+            <label asp-for="Input.Department"></label>
+            <input asp-for="Input.Department" placeholder="Example: GIS / ADAS / PCI" />
+        </div>
+        <div class="field">
+            <label asp-for="Input.Month"></label>
+            <select asp-for="Input.Month">
+                <option value="">Select Month</option>
+                @for (var i = 1; i <= 12; i++)
+                {
+                    <option value="@i">@(new DateTime(2026, i, 1).ToString("MMMM"))</option>
+                }
+            </select>
+            <span asp-validation-for="Input.Month"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.Year"></label>
+            <input asp-for="Input.Year" type="number" min="2000" max="2100" />
+            <span asp-validation-for="Input.Year"></span>
+        </div>
+    </div>
+    <div class="field">
+        <label asp-for="Input.File"></label>
+        <input asp-for="Input.File" type="file" accept="application/pdf,.pdf" />
+        <span asp-validation-for="Input.File"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Input.AdminRemark"></label>
+        <textarea asp-for="Input.AdminRemark" rows="3" placeholder="Optional remark"></textarea>
+    </div>
+    <button class="btn primary" type="submit">Upload Salary Slip</button>
+</form>
+
+<form method="get" class="filters mt">
+    <input name="employeeId" value="@Model.EmployeeIdFilter" placeholder="Employee ID filter" />
+    <select name="month">
+        <option value="">All Months</option>
+        @for (var i = 1; i <= 12; i++)
+        {
+            <option value="@i" selected="@(Model.MonthFilter == i)">@(new DateTime(2026, i, 1).ToString("MMMM"))</option>
+        }
+    </select>
+    <input name="year" value="@Model.YearFilter" type="number" placeholder="Year" />
+    <button class="btn" type="submit">Filter</button>
+</form>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Month</th>
+                <th>File</th>
+                <th>Uploaded</th>
+                <th>Remark</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.SalarySlips)
+        {
+            <tr>
+                <td><strong>@item.EmployeeName</strong><br /><small>@item.EmployeeId</small></td>
+                <td>@item.Department</td>
+                <td>@item.MonthName</td>
+                <td>@item.OriginalFileName</td>
+                <td>@item.UploadedAt.ToLocalTime().ToString("dd-MMM-yyyy HH:mm")</td>
+                <td>@item.AdminRemark</td>
+                <td>
+                    <div class="action-buttons">
+                        <a class="btn small primary" asp-page="/SalarySlip" asp-page-handler="Download" asp-route-id="@item.Id" asp-route-employeeId="@item.EmployeeId">Download</a>
+                        <form method="post" asp-page-handler="Delete" onsubmit="return confirm('Delete this salary slip?');">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="btn small danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        @if (Model.SalarySlips.Count == 0)
+        {
+            <tr><td colspan="7" class="empty">No salary slips uploaded.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>

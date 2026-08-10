@@ -1,0 +1,78 @@
+@page
+@model SSNEmployeeRequestPortal.Pages.SalarySlipModel
+@{
+    ViewData["Title"] = "Salary Slip Download";
+}
+
+<div class="page-head">
+    <h1>Salary Slip Download</h1>
+    <p>Enter Employee ID, month, and year to download uploaded salary slips. For attendance-linked generated slips, use Generated Salary Slip.</p>
+    <p class="mt"><a class="btn" asp-page="/PayrollSlip">Open Generated Salary Slip</a></p>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert error">@Model.ErrorMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.InfoMessage))
+{
+    <div class="alert info">@Model.InfoMessage</div>
+}
+
+<form method="post" class="form-card compact-search">
+    <div class="grid three">
+        <div class="field">
+            <label asp-for="Search.EmployeeId"></label>
+            <input asp-for="Search.EmployeeId" placeholder="Example: 13" />
+            <span asp-validation-for="Search.EmployeeId"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Search.Month"></label>
+            <select asp-for="Search.Month">
+                <option value="">Select Month</option>
+                @for (var i = 1; i <= 12; i++)
+                {
+                    <option value="@i">@(new DateTime(2026, i, 1).ToString("MMMM"))</option>
+                }
+            </select>
+            <span asp-validation-for="Search.Month"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Search.Year"></label>
+            <input asp-for="Search.Year" type="number" min="2000" max="2100" />
+            <span asp-validation-for="Search.Year"></span>
+        </div>
+    </div>
+    <button class="btn primary" type="submit">Search Salary Slip</button>
+</form>
+
+@if (Model.Results.Count > 0)
+{
+    <div class="table-wrap mt">
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Month</th>
+                    <th>Uploaded</th>
+                    <th>Remark</th>
+                    <th>Download</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model.Results)
+            {
+                <tr>
+                    <td><strong>@item.EmployeeName</strong><br /><small>@item.EmployeeId</small></td>
+                    <td>@item.MonthName</td>
+                    <td>@item.UploadedAt.ToLocalTime().ToString("dd-MMM-yyyy HH:mm")</td>
+                    <td>@item.AdminRemark</td>
+                    <td>
+                        <a class="btn small primary" asp-page-handler="Download" asp-route-id="@item.Id" asp-route-employeeId="@Model.Search.EmployeeId">Download PDF</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

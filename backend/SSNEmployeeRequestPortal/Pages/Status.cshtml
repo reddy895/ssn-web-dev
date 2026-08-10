@@ -1,0 +1,73 @@
+@page
+@model SSNEmployeeRequestPortal.Pages.StatusModel
+@{
+    ViewData["Title"] = "Request Status";
+}
+
+<div class="page-head">
+    <p class="eyebrow">Employee self service</p>
+    <h1>Check Request Status</h1>
+    <p>Employees can check Leave, OT, Lunch/Dinner, and Salary Slip request status using Employee ID. Request ID is optional.</p>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert error">@Model.ErrorMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.InfoMessage))
+{
+    <div class="alert info">@Model.InfoMessage</div>
+}
+
+<form method="post" class="form-card compact-search status-search">
+    <div class="grid two">
+        <div class="field">
+            <label asp-for="Search.EmployeeId"></label>
+            <input asp-for="Search.EmployeeId" placeholder="Example: 13" />
+            <span asp-validation-for="Search.EmployeeId"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Search.RequestId"></label>
+            <input asp-for="Search.RequestId" type="number" placeholder="Optional, example: 25" />
+            <span asp-validation-for="Search.RequestId"></span>
+        </div>
+    </div>
+    <button class="btn primary" type="submit">Check Status</button>
+</form>
+
+@if (Model.Results.Count > 0)
+{
+    <section class="status-list mt">
+        @foreach (var item in Model.Results)
+        {
+            <article class="status-card">
+                <div class="status-card-top">
+                    <div>
+                        <span class="request-id">#@item.Id</span>
+                        <h2>@Model.GetTypeName(item.RequestType)</h2>
+                        <p>@Model.GetDetails(item)</p>
+                    </div>
+                    <span class="badge @item.Status.ToLower()">@item.Status</span>
+                </div>
+                <div class="status-grid">
+                    <div><small>Employee</small><strong>@item.EmployeeName</strong><span>@item.EmployeeId</span></div>
+                    <div><small>Mobile</small><strong>@(string.IsNullOrWhiteSpace(item.EmployeeMobile) ? "-" : item.EmployeeMobile)</strong></div>
+                    <div><small>Department</small><strong>@item.Department</strong></div>
+                    <div><small>Submitted</small><strong>@item.CreatedAt.ToLocalTime().ToString("dd-MMM-yyyy")</strong><span>@item.CreatedAt.ToLocalTime().ToString("hh:mm tt")</span></div>
+                    <div><small>Last Update</small><strong>@(item.UpdatedAt.HasValue ? item.UpdatedAt.Value.ToLocalTime().ToString("dd-MMM-yyyy") : "Pending")</strong></div>
+                </div>
+                <div class="status-note">
+                    <small>Reason</small>
+                    <p>@item.Reason</p>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(item.AdminRemark))
+                {
+                    <div class="status-note admin">
+                        <small>Admin Remark</small>
+                        <p>@item.AdminRemark</p>
+                    </div>
+                }
+            </article>
+        }
+    </section>
+}

@@ -1,0 +1,3 @@
+EmployeeId,EmployeeName,AttendanceDate,InTime,OutTime,WorkHours,OtHours,Status,DeviceId,Remarks
+13,Ambarish,2026-05-01,09:30,18:30,8.00,0.00,Present,,Team Office export sample
+31,Amit,2026-05-01,09:45,18:15,7.50,0.00,Present,,Team Office export sample

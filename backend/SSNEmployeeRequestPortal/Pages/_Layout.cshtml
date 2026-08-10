@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SSN Employee Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" asp-page="/Index">
+        <img class="logo-img" src="~/img/ssn-logo.jpg" alt="SSN Infotech Solutions" />
+        <div>
+            <strong>SSN Infotech Solutions</strong>
+            <span>Employee Self-Service Portal</span>
+        </div>
+    </a>
+    <nav>
+        <a asp-page="/Index">Home</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            @if (User.IsInRole("Employee") || User.IsInRole("Admin"))
+            {
+                <a asp-page="/Apply" asp-route-type="Leave">Leave</a>
+                <a asp-page="/Apply" asp-route-type="OT">OT</a>
+                <a asp-page="/Apply" asp-route-type="Meal">Lunch/Dinner</a>
+                <a asp-page="/Apply" asp-route-type="SalarySlip">Salary Apply</a>
+                <a asp-page="/Status">Status</a>
+                <a asp-page="/SalarySlip">Salary Download</a>
+                <a asp-page="/PayrollSlip">Generated Slip</a>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-page="/Admin/Employees">Employee Master</a>
+                <a asp-page="/Admin/Attendance">Attendance</a>
+                <a asp-page="/Admin/Holidays">Holidays</a>
+                <a asp-page="/Admin/Activities">Activities</a>
+                <a asp-page="/Admin/Payroll">Payroll</a>
+                <a asp-page="/Admin/Settings">Password Settings</a>
+                <a asp-page="/Admin/Index">Admin</a>
+            }
+            <a asp-page="/Logout">Logout (@User.Identity?.Name)</a>
+        }
+        else
+        {
+            <a asp-page="/Login">Login</a>
+        }
+    </nav>
+</header>
+<main class="container">
+    @RenderBody()
+</main>
+<footer class="footer">
+    <strong>SSN Infotech Solutions</strong> · Employee Request Management · © @DateTime.Now.Year
+</footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,167 @@
+@page
+@model SSNEmployeeRequestPortal.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="page-head row-between">
+    <div>
+        <p class="eyebrow">Admin control center</p>
+        <h1>Employee Request Dashboard</h1>
+        <p>Review, approve, reject, export, and monitor Leave, OT, Lunch/Dinner, and Salary Slip requests.</p>
+    </div>
+    <div class="actions">
+        <a class="btn" asp-page="/Admin/Employees">Employees</a>
+        <a class="btn" asp-page="/Admin/Attendance">Attendance</a>
+        <a class="btn" asp-page="/Admin/Payroll">Payroll</a>
+        <a class="btn" asp-page="/Admin/SalarySlips">Upload Salary Slips</a>
+        <a class="btn" asp-page="/Admin/Export">Export CSV</a>
+        <a class="btn ghost" asp-page="/Admin/Logout">Logout</a>
+    </div>
+</div>
+
+<section class="quick-admin-links">
+    <a class="btn primary" asp-page="/Admin/Employees">👥 Employee Master + Salary Structure</a>
+    <a class="btn primary" asp-page="/Admin/Attendance">🕘 Team Office Attendance Import</a>
+    <a class="btn primary" asp-page="/Admin/Payroll">₹ Attendance Linked Payroll</a>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.FlashMessage))
+{
+    <div class="alert success-alert">@Model.FlashMessage</div>
+}
+
+<section class="metrics">
+    <div class="metric-card">
+        <span>Total</span>
+        <strong>@Model.Summary.Total</strong>
+        <small>All employee requests</small>
+    </div>
+    <div class="metric-card pending">
+        <span>Pending</span>
+        <strong>@Model.Summary.Pending</strong>
+        <small>Need admin action</small>
+    </div>
+    <div class="metric-card approved">
+        <span>Approved</span>
+        <strong>@Model.Summary.Approved</strong>
+        <small>Completed approvals</small>
+    </div>
+    <div class="metric-card rejected">
+        <span>Rejected</span>
+        <strong>@Model.Summary.Rejected</strong>
+        <small>Rejected requests</small>
+    </div>
+</section>
+
+<form method="get" class="filters advanced">
+    <input name="employeeId" value="@Model.EmployeeId" placeholder="Employee ID" />
+    <select name="status">
+        <option value="">All Status</option>
+        <option value="Pending" selected='@(Model.Status == "Pending")'>Pending</option>
+        <option value="Approved" selected='@(Model.Status == "Approved")'>Approved</option>
+        <option value="Rejected" selected='@(Model.Status == "Rejected")'>Rejected</option>
+    </select>
+    <select name="requestType">
+        <option value="">All Types</option>
+        <option value="Leave" selected='@(Model.RequestType == "Leave")'>Leave</option>
+        <option value="OT" selected='@(Model.RequestType == "OT")'>OT</option>
+        <option value="Meal" selected='@(Model.RequestType == "Meal")'>Lunch/Dinner</option>
+        <option value="SalarySlip" selected='@(Model.RequestType == "SalarySlip")'>Salary Slip</option>
+    </select>
+    <button class="btn primary" type="submit">Filter</button>
+    <a class="btn ghost" asp-page="/Admin/Index">Clear</a>
+</form>
+
+<div class="table-wrap elevated">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Submitted</th>
+                <th>Employee</th>
+                <th>Mobile</th>
+                <th>Department</th>
+                <th>Type</th>
+                <th>Details</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>SMS Notification</th>
+                <th>Admin Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Requests)
+        {
+            <tr>
+                <td><span class="request-id">#@item.Id</span></td>
+                <td>
+                    @item.CreatedAt.ToLocalTime().ToString("dd-MMM-yyyy")<br />
+                    <small>@item.CreatedAt.ToLocalTime().ToString("hh:mm tt")</small>
+                </td>
+                <td><strong>@item.EmployeeName</strong><br /><small>@item.EmployeeId</small></td>
+                <td>
+                    @if (!string.IsNullOrWhiteSpace(item.EmployeeMobile))
+                    {
+                        <a href="tel:@item.EmployeeMobile">@item.EmployeeMobile</a>
+                    }
+                    else
+                    {
+                        <small>No mobile</small>
+                    }
+                </td>
+                <td>@item.Department</td>
+                <td>@Model.GetTypeName(item.RequestType)</td>
+                <td>@Model.GetDetails(item)</td>
+                <td class="reason">@item.Reason</td>
+                <td>
+                    <span class="badge @item.Status.ToLower()">@item.Status</span>
+                    @if (!string.IsNullOrWhiteSpace(item.AdminRemark))
+                    {
+                        <br /><small>@item.AdminRemark</small>
+                    }
+                    @if (item.UpdatedAt.HasValue)
+                    {
+                        <br /><small>Updated: @item.UpdatedAt.Value.ToLocalTime().ToString("dd-MMM HH:mm")</small>
+                    }
+                </td>
+                <td>
+                    @if (!string.IsNullOrWhiteSpace(item.NotificationStatus))
+                    {
+                        <span class="notify-badge @(item.NotificationStatus.Contains("sent", StringComparison.OrdinalIgnoreCase) ? "sent" : "failed")">@item.NotificationStatus</span>
+                        @if (item.NotificationSentAt.HasValue)
+                        {
+                            <br /><small>@item.NotificationSentAt.Value.ToLocalTime().ToString("dd-MMM HH:mm")</small>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(item.NotificationError))
+                        {
+                            <br /><small title="@item.NotificationError">@item.NotificationError</small>
+                        }
+                    }
+                    else
+                    {
+                        <small>Auto SMS after approve/reject</small>
+                    }
+                </td>
+                <td>
+                    <form method="post" class="admin-action" autocomplete="off">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <input type="text" name="adminRemark" placeholder="Admin remark" value="@item.AdminRemark" autocomplete="off" />
+                        <div class="action-buttons">
+                            <button class="btn small success" type="submit" name="newStatus" value="Approved">Approve</button>
+                            <button class="btn small danger" type="submit" name="newStatus" value="Rejected">Reject</button>
+                            <button class="btn small" type="submit" name="newStatus" value="Pending">Pending</button>
+                        </div>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (Model.Requests.Count == 0)
+        {
+            <tr>
+                <td colspan="11" class="empty">No requests found for this filter.</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

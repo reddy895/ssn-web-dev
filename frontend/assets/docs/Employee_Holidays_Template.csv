@@ -1,0 +1,9 @@
+Title,HolidayDate,DayOfWeek,Type,Description,IsOptional
+New Year's Day,2026-01-01,Thursday,Public,New Year Holiday,No
+Republic Day,2026-01-26,Monday,Public,National Holiday,No
+May Day / Labor Day,2026-05-01,Friday,Public,Workers Day,No
+Independence Day,2026-08-15,Saturday,Public,National Holiday,No
+Gandhi Jayanti,2026-10-02,Friday,Public,National Holiday,No
+Kannada Rajyotsava,2026-11-01,Sunday,State,Karnataka State Day,No
+Deepavali / Diwali,2026-11-08,Sunday,Public,Festival of Lights,No
+Christmas Day,2026-12-25,Friday,Public,Christmas Celebration,No

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="BIM scan to BIM illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0d2a4a"/><stop offset="1" stop-color="#06313d"/></linearGradient>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#18d8ff"/><stop offset="1" stop-color="#8cff4a"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="720" rx="44" fill="url(#bg)"/>
+  <circle cx="1070" cy="-20" r="250" fill="#2ee66b" opacity=".08"/>
+  <circle cx="1100" cy="-40" r="150" fill="#13d8ff" opacity=".10"/>
+  <g transform="translate(665 135)" stroke="#15d8ff" stroke-width="3" fill="none" filter="url(#glow)">
+    <path d="M0 80 270 0 500 70 220 165Z" fill="#123e60" opacity=".75"/>
+    <path d="M0 190 270 110 500 180 220 275Z" fill="#123e60" opacity=".65"/>
+    <path d="M0 300 270 220 500 290 220 385Z" fill="#123e60" opacity=".55"/>
+    <path d="M0 410 270 330 500 400 220 495Z" fill="#123e60" opacity=".45"/>
+    <path d="M0 80v330M270 0v330M500 70v330M220 165v330" opacity=".75"/>
+    <path d="M80 58v330M160 35v330M350 25v330M430 48v330" opacity=".55"/>
+    <path d="M0 80 220 165M270 0 270 330M500 70 220 165" opacity=".55"/>
+  </g>
+  <g transform="translate(70 80)">
+    <text x="0" y="40" font-family="Segoe UI, Arial" font-weight="800" font-size="32" fill="#ffffff">SSN BIM Services</text>
+    <text x="0" y="85" font-family="Segoe UI, Arial" font-size="22" fill="#cfe3f4">Scan-to-BIM • CAD-to-BIM • Revit support • Clash review</text>
+  </g>
+  <g transform="translate(75 220)" font-family="Segoe UI, Arial">
+    <rect x="0" y="0" width="245" height="78" rx="16" fill="#ffffff" opacity=".96"/><text x="24" y="32" font-weight="800" font-size="21" fill="#0d2a4a">LOD Support</text><text x="24" y="58" font-size="16" fill="#47708a">Modeling assistance</text>
+    <rect x="280" y="0" width="245" height="78" rx="16" fill="#ffffff" opacity=".96"/><text x="304" y="32" font-weight="800" font-size="21" fill="#0d2a4a">Clash Review</text><text x="304" y="58" font-size="16" fill="#47708a">MEP / structural</text>
+    <rect x="0" y="110" width="245" height="78" rx="16" fill="#ffffff" opacity=".96"/><text x="24" y="142" font-weight="800" font-size="21" fill="#0d2a4a">2D to 3D</text><text x="24" y="168" font-size="16" fill="#47708a">CAD, PDF, point cloud</text>
+    <rect x="280" y="110" width="245" height="78" rx="16" fill="#ffffff" opacity=".96"/><text x="304" y="142" font-weight="800" font-size="21" fill="#0d2a4a">QA Delivery</text><text x="304" y="168" font-size="16" fill="#47708a">Issue log + comments</text>
+  </g>
+  <g stroke="#85efff" opacity=".45" stroke-width="2">
+    <path d="M640 610 1110 455"/><path d="M690 610 1160 455"/><path d="M740 610 1210 455"/><path d="M790 610 1260 455"/>
+  </g>
+</svg>

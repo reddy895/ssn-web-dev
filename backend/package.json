@@ -1,0 +1,12 @@
+{
+  "name": "ssn-enterprise-backend",
+  "version": "8.0.0",
+  "description": "SSN Enterprise Backend Server",
+  "main": "../frontend/server.js",
+  "scripts": {
+    "start": "node ../frontend/server.js",
+    "dev": "node ../frontend/server.js"
+  },
+  "author": "SSN Infotech Solutions",
+  "license": "ISC"
+}

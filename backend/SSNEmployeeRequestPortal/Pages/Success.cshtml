@@ -1,0 +1,16 @@
+@page
+@model SuccessModel
+@{
+    ViewData["Title"] = "Submitted";
+}
+
+<div class="success-box premium-box">
+    <div class="success-mark">✓</div>
+    <h1>Request Submitted Successfully</h1>
+    <p>Your request number is <strong>#@Model.Id</strong>.</p>
+    <p>Status: <span class="badge pending">Pending</span></p>
+    <div class="actions center">
+        <a class="btn primary" asp-page="/Status">Check Status</a>
+        <a class="btn" asp-page="/Index">Back to Home</a>
+    </div>
+</div>

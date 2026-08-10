@@ -1,0 +1,19 @@
+{
+  "name": "ssn-enterprise-frontend",
+  "version": "8.0.0",
+  "description": "SSN Enterprise Website and Employee Portal Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ssn",
+    "employee-portal",
+    "gis",
+    "lidar",
+    "bim"
+  ],
+  "author": "SSN Infotech Solutions",
+  "license": "ISC"
+}

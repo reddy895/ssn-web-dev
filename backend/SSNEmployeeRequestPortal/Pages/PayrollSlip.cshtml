@@ -1,0 +1,93 @@
+@page
+@model SSNEmployeeRequestPortal.Pages.PayrollSlipModel
+@{
+    ViewData["Title"] = "Generated Salary Slip";
+}
+
+<div class="page-head no-print">
+    <h1>Generated Salary Slip</h1>
+    <p>View the salary slip generated from attendance and payroll.</p>
+</div>
+
+<form method="get" class="form-card compact-search no-print">
+    <div class="grid three">
+        <div class="field"><label asp-for="EmployeeId"></label><input asp-for="EmployeeId" placeholder="13" /></div>
+        <div class="field">
+            <label asp-for="Month"></label>
+            <select asp-for="Month">
+                @for (var i = 1; i <= 12; i++)
+                {
+                    <option value="@i">@(new DateTime(2026, i, 1).ToString("MMMM"))</option>
+                }
+            </select>
+        </div>
+        <div class="field"><label asp-for="Year"></label><input asp-for="Year" type="number" min="2000" max="2100" /></div>
+    </div>
+    <button class="btn primary" type="submit">Search Generated Slip</button>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <div class="alert info no-print">@Model.Message</div>
+}
+
+@if (Model.Slip is not null)
+{
+    <div class="salary-slip">
+        <div class="slip-head">
+            <div>
+                <h2>SSN Infotech Solutions</h2>
+                <p>Salary Slip for @Model.Slip.MonthName</p>
+            </div>
+            <button class="btn small no-print" onclick="window.print()" type="button">Print / Save PDF</button>
+        </div>
+        <div class="grid two slip-meta">
+            <div><small>Employee Name</small><strong>@Model.Slip.EmployeeName</strong></div>
+            <div><small>Employee ID</small><strong>@Model.Slip.EmployeeId</strong></div>
+            <div><small>Department</small><strong>@Model.Slip.Department</strong></div>
+            <div><small>Generated</small><strong>@Model.Slip.GeneratedAt.ToLocalTime().ToString("dd-MMM-yyyy HH:mm")</strong></div>
+        </div>
+
+        <div class="grid two">
+            <div class="table-wrap slip-table">
+                <table>
+                    <thead><tr><th>Earnings</th><th>Amount</th></tr></thead>
+                    <tbody>
+                        <tr><td>Basic</td><td>₹@Model.Slip.EarnedBasic.ToString("N2")</td></tr>
+                        <tr><td>HRA</td><td>₹@Model.Slip.EarnedHra.ToString("N2")</td></tr>
+                        <tr><td>Conveyance</td><td>₹@Model.Slip.EarnedConveyance.ToString("N2")</td></tr>
+                        <tr><td>Medical</td><td>₹@Model.Slip.EarnedMedical.ToString("N2")</td></tr>
+                        <tr><td>Special Allowance</td><td>₹@Model.Slip.EarnedSpecial.ToString("N2")</td></tr>
+                        <tr><td>Other Allowance</td><td>₹@Model.Slip.EarnedOther.ToString("N2")</td></tr>
+                        <tr><td>OT Amount</td><td>₹@Model.Slip.OtAmount.ToString("N2")</td></tr>
+                        <tr><th>Gross Pay</th><th>₹@Model.Slip.GrossPay.ToString("N2")</th></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-wrap slip-table">
+                <table>
+                    <thead><tr><th>Deductions</th><th>Amount</th></tr></thead>
+                    <tbody>
+                        <tr><td>Professional Tax</td><td>₹@Model.Slip.ProfessionalTax.ToString("N2")</td></tr>
+                        <tr><td>PF</td><td>₹@Model.Slip.PfDeduction.ToString("N2")</td></tr>
+                        <tr><td>ESI</td><td>₹@Model.Slip.EsiDeduction.ToString("N2")</td></tr>
+                        <tr><td>TDS</td><td>₹@Model.Slip.TdsAmount.ToString("N2")</td></tr>
+                        <tr><td>Other Deduction</td><td>₹@Model.Slip.OtherDeduction.ToString("N2")</td></tr>
+                        <tr><th>Total Deduction</th><th>₹@Model.Slip.TotalDeduction.ToString("N2")</th></tr>
+                        <tr><th>Net Pay</th><th>₹@Model.Slip.NetPay.ToString("N2")</th></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="status-grid mt">
+            <div><small>Payable Days</small><strong>@Model.Slip.PayableDays.ToString("0.##") / @Model.Slip.CalendarDays</strong></div>
+            <div><small>Present</small><strong>@Model.Slip.PresentDays.ToString("0.##")</strong></div>
+            <div><small>Leave / Week Off / Holiday</small><strong>@Model.Slip.PaidLeaveDays.ToString("0.##") / @Model.Slip.WeekOffDays.ToString("0.##") / @Model.Slip.HolidayDays.ToString("0.##")</strong></div>
+            <div><small>Absent / Half Day</small><strong>@Model.Slip.AbsentDays.ToString("0.##") / @Model.Slip.HalfDays.ToString("0.##")</strong></div>
+        </div>
+
+        <div class="alert info mt"><strong>Compliance:</strong> @Model.Slip.ComplianceStatus. @Model.Slip.Remarks</div>
+        <p class="slip-note">This is a system generated salary slip from SSN Employee Portal.</p>
+    </div>
+}

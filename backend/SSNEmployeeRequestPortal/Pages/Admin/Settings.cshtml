@@ -1,0 +1,73 @@
+@page
+@model SSNEmployeeRequestPortal.Pages.Admin.SettingsModel
+@{
+    ViewData["Title"] = "Admin Security & OTP Settings";
+}
+
+<div class="page-head row-between">
+    <div>
+        <p class="eyebrow">Security & 2FA</p>
+        <h1>Admin User & Password Settings</h1>
+        <p>Manage admin credentials, email/mobile for 2FA OTP delivery, and employee defaults.</p>
+    </div>
+    <div class="actions">
+        <a class="btn" asp-page="/Admin/Employees">Employee Master</a>
+        <a class="btn" asp-page="/Admin/Index">Dashboard</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.Message))
+{
+    <div class="alert success-alert">@Model.Message</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert error">@Model.ErrorMessage</div>
+}
+
+<form method="post" class="form-card compact">
+    <div class="field">
+        <label asp-for="Input.AdminUserId"></label>
+        <input asp-for="Input.AdminUserId" />
+        <span asp-validation-for="Input.AdminUserId"></span>
+    </div>
+    <div class="grid two">
+        <div class="field">
+            <label asp-for="Input.AdminEmail"></label>
+            <input asp-for="Input.AdminEmail" />
+            <span asp-validation-for="Input.AdminEmail"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.AdminMobile"></label>
+            <input asp-for="Input.AdminMobile" />
+            <span asp-validation-for="Input.AdminMobile"></span>
+        </div>
+    </div>
+    <div class="field">
+        <label asp-for="Input.CurrentAdminPassword"></label>
+        <input asp-for="Input.CurrentAdminPassword" type="password" />
+        <span asp-validation-for="Input.CurrentAdminPassword"></span>
+    </div>
+    <div class="grid two">
+        <div class="field">
+            <label asp-for="Input.NewAdminPassword"></label>
+            <input asp-for="Input.NewAdminPassword" type="password" />
+            <span asp-validation-for="Input.NewAdminPassword"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Input.ConfirmAdminPassword"></label>
+            <input asp-for="Input.ConfirmAdminPassword" type="password" />
+            <span asp-validation-for="Input.ConfirmAdminPassword"></span>
+        </div>
+    </div>
+    <div class="field">
+        <label asp-for="Input.EmployeeDefaultPassword"></label>
+        <input asp-for="Input.EmployeeDefaultPassword" />
+        <span asp-validation-for="Input.EmployeeDefaultPassword"></span>
+    </div>
+    <button class="btn primary" type="submit">Save Security Settings</button>
+</form>
+
+<div class="alert info mt">
+    Employee-specific email and mobile numbers for OTP authorization are managed in <b>Admin → Employee Master</b>.
+</div>
